@@ -1,38 +1,42 @@
-/*
+
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.IMU;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.RobotConfig;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.math.Pose;
+import com.pedropathing.math.Velocity;
+import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.base.Subsystem;
+import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Drivetrain extends Subsystem {
 
-    private DcMotor frontLeft, backLeft, frontRight, backRight;
-    private IMU imu;
+    private Follower follower;
+    private Pose initialPose = AutoPaths.start;
+
+    public Drivetrain(Pose initialPose) {
+        if (initialPose != null) {
+            this.initialPose = initialPose;
+        }
+    }
 
     @Override
     public void init() {
-        frontLeft = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.FRONT_LEFT);
-        backLeft = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.BACK_LEFT);
-        frontRight = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.FRONT_RIGHT);
-        backRight = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.BACK_RIGHT);
-
-        imu = hardwareMap.get(IMU.class, RobotConfig.Hardware.IMU);
-
-        RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection = RevHubOrientationOnRobot.LogoFacingDirection.FORWARD;
-        RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection = RevHubOrientationOnRobot.UsbFacingDirection.UP;
-
-        RevHubOrientationOnRobot orientation = new RevHubOrientationOnRobot(logoFacingDirection, usbFacingDirection);
-
-        imu.initialize((new IMU.Parameters(orientation)));
+        follower = Constants.create(hardwareMap);
+        follower.setPose(initialPose);
+        follower.update();
     }
 
     @Override
     public void periodic(){
-        // lol
+        if (follower != null) {
+            follower.update();
+        }
     }
 
     @Override
@@ -40,34 +44,38 @@ public class Drivetrain extends Subsystem {
         drive(0,0,0);
     }
 
-    public void drive(double forward, double right, double rotate){
-        double theta = Math.atan2(forward, right);
-        double r = Math.hypot(right, forward);
+    public void drive(double forward, double strafe, double rotate){
 
-        theta = AngleUnit.normalizeRadians(theta -
-                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+        DrivePowers powers = ManualDrive.fieldCentric(
+                forward,
+                strafe,
+                rotate,
+                follower.pose().heading()
+        );
 
-        double newForward = r * Math.sin(theta);
-        double newRight = r * Math.cos(theta);
-
-        double frontLeftPower = newForward + newRight + rotate;
-        double frontRightPower = newForward - newRight - rotate;
-        double backRightPower = newForward + newRight - rotate;
-        double backLeftPower = newForward - newRight + rotate;
-
-        double maxPower = 1.0;
-        double maxSpeed = 1.0;
-
-        maxPower = Math.max(maxPower, Math.abs(frontLeftPower));
-        maxPower = Math.max(maxPower, Math.abs(frontRightPower));
-        maxPower = Math.max(maxPower, Math.abs(backRightPower));
-        maxPower = Math.max(maxPower, Math.abs(backLeftPower));
-
-        frontLeft.setPower(maxSpeed * (frontLeftPower / maxPower));
-        frontRight.setPower(maxSpeed * (frontRightPower / maxPower));
-        backLeft.setPower(maxSpeed * (backLeftPower / maxPower));
-        backRight.setPower(maxSpeed * (backRightPower / maxPower));
-
+        follower.manual(powers);
     }
+
+    public Velocity getVelocity(){
+        return follower.velocity();
+    }
+
+    public Pose getPosition(){
+        return follower.pose();
+    }
+
+    public void setPose(Pose pose){
+        follower.setPose(pose);
+    }
+
+    public Follower getFollower() {
+        return follower;
+    }
+
+    public Command followPath(Path path) {
+        return follow(follower, path);
+    }
+
+
 }
- */
+

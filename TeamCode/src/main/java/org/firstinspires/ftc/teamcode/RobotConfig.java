@@ -1,43 +1,49 @@
 package org.firstinspires.ftc.teamcode;
 
 
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.seattlesolvers.solverslib.util.InterpLUT;
+
 public class RobotConfig {
+
+    public static Pose lastPose = null;
 
     // seperate file
 
     public static class Shooter {
         public static final double FLYWHEEL_RADIUS_INCHES = 1;
-        public static final double MAX_ANGLE = 0;
-        public static final double MIN_ANGLE = 0;
+        public static final double MIN_ANGLE = 10;
+        public static final double MAX_ANGLE = 60;
 
-    }
 
-    public static final class Odometry {
-        public static final double IN_PER_TICK = 0;
+        // not accurate
+        public static final double TPR = 28 ;
+        public static final double MAX_RPM = 6000;
 
-        // y position of the parallel encoder (in tick units)
-        public static final double PAR_Y_TICKS = 0;
+        public static final PIDFCoefficients shooterCoefficients = new PIDFCoefficients(0.0005, 0.0, 0.0, 0.00017);
 
-        // x position of the perpendicular encoder (in tick units)
-        public static final double PERP_X_TICKS = 0;
-    }
+        // 6 samples for each table
+        public static final InterpLUT shootPowerTable = new InterpLUT()
+                .createLUT();
 
-    public enum Alliance {
-        BLUE,
-        RED
-    }
+        public static final InterpLUT hoodAngleTable = new InterpLUT()
+                .createLUT();
 
-    public static class Game {
-        public static final Alliance ALLIANCE = Alliance.BLUE;
+
     }
 
     public static class Hardware {
-        public static final String FRONT_LEFT = "frontLeftMotor";
-        public static final String BACK_LEFT = "backLeftMotor";
-        public static final String FRONT_RIGHT = "frontRightMotor";
-        public static final String BACK_RIGHT = "backRightMotor";
+        public static final String FRONT_LEFT = "fl";
+        public static final String BACK_LEFT = "bl";
+        public static final String FRONT_RIGHT = "fr";
+        public static final String BACK_RIGHT = "br";
 
-        public static final String IMU = "imu";
+        public static final String TURRET = "turretMotor";
+        public static final String SHOOTER_1 = "shooter1";
+        public static final String SHOOTER_2 = "shooter2";
+        public static final String SHOOTER_HOOD = "shooterHood";
+
     }
 
     public static class Field {

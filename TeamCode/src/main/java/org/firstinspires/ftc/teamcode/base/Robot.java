@@ -1,13 +1,18 @@
 package org.firstinspires.ftc.teamcode.base;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Robot extends LinearOpMode {
+
+    protected Drivetrain drivetrain;
+
     public static HardwareMap HARDWARE_MAP;
 
     private final ElapsedTime runtime = new ElapsedTime();
@@ -21,6 +26,7 @@ public abstract class Robot extends LinearOpMode {
     public void periodic() {}
 
     public void onStop() {}
+    public void onStart() {}
 
     @Override
     public final void runOpMode() {
@@ -29,17 +35,22 @@ public abstract class Robot extends LinearOpMode {
 
         if(autoInit){
             for (Subsystem sub : subsystems) {
-                sub.init();
+                if (sub != null) {
+                    sub.init();
+                }
             }
         }
 
         runtime.reset();
         waitForStart();
+        onStart();
 
         while (opModeIsActive()) {
             if(autoPeriodic){
                 for (Subsystem sub: subsystems){
-                    sub.periodic();
+                    if (sub != null) {
+                        sub.periodic();
+                    }
                 }
             }
             periodic();
@@ -49,7 +60,9 @@ public abstract class Robot extends LinearOpMode {
 
         if(autoStop){
             for (Subsystem sub : subsystems) {
-                sub.stop();
+                if (sub != null) {
+                    sub.stop();
+                }
             }
         }
 
@@ -58,4 +71,11 @@ public abstract class Robot extends LinearOpMode {
     public double getElapsedTime(){
         return runtime.seconds();
     }
+
+    protected void initSubsystems(Pose initialPose){
+        autoPeriodic = true;
+        drivetrain = new Drivetrain(initialPose);
+        subsystems.add(drivetrain);
+    }
+
 }

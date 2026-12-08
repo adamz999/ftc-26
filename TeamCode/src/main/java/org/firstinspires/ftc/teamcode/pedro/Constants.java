@@ -14,6 +14,10 @@ public class Constants {
         return null;
     }
 
+    // foresight config
+    // localizer config
+    // follower constants (pidf)
+
     public static MecanumConfig drivetrainConfig = new MecanumConfig(
             c -> {
                 c.frontLeftName.set(RobotConfig.Hardware.FRONT_LEFT);
