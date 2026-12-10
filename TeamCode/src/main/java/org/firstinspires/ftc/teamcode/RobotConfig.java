@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.seattlesolvers.solverslib.util.InterpLUT;
 
@@ -11,17 +12,21 @@ public class RobotConfig {
 
     // seperate file
 
+    public enum Alliance {
+        RED,
+        BLUE
+    }
+
     public static class Shooter {
         public static final double FLYWHEEL_RADIUS_INCHES = 1;
         public static final double MIN_ANGLE = 10;
         public static final double MAX_ANGLE = 60;
 
-
-        // not accurate
-        public static final double TPR = 28 ;
+        public static final double TPR = 56;
         public static final double MAX_RPM = 6000;
 
         public static final PIDFCoefficients shooterCoefficients = new PIDFCoefficients(0.0005, 0.0, 0.0, 0.00017);
+        public static final PIDCoefficients turretCoefficients = new PIDCoefficients(0.002, 0, 0.001);
 
         // 6 samples for each table
         public static final InterpLUT shootPowerTable = new InterpLUT()
@@ -47,13 +52,10 @@ public class RobotConfig {
     }
 
     public static class Field {
-//        public static final Pose2d RED_HIVE_1 = new Pose2d(new Vector2d(0, 0), 0);
-//
-//        public static final Pose2d RED_HIVE_2 = new Pose2d(new Vector2d(0, 0), 0);
-//
-//        public static final Pose2d BLUE_HIVE_1 = new Pose2d(new Vector2d(0, 0), 0);
-//
-//        public static final Pose2d BLUE_HIVE_2 = new Pose2d(new Vector2d(0, 0), 0);
+        public static final Pose RED_HIVE_1 = new Pose(57.31, 54.32);
+        public static final Pose RED_HIVE_2 = new Pose(57.31, 87.03);
+        public static final Pose BLUE_HIVE_1 = new Pose(84.04, 49.83);
+        public static final Pose BLUE_HIVE_2 = new Pose(84.04, 87.03);
     }
 
 

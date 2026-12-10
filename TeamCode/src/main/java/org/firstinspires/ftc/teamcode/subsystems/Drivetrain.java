@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -10,11 +9,11 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.pedropathing.paths.Path;
-import org.firstinspires.ftc.teamcode.base.Subsystem;
+import org.firstinspires.ftc.teamcode.base.SubsystemBase;
 import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class Drivetrain extends Subsystem {
+public class Drivetrain extends SubsystemBase {
 
     private Follower follower;
     private Pose initialPose = AutoPaths.start;
@@ -41,18 +40,10 @@ public class Drivetrain extends Subsystem {
 
     @Override
     public void stop(){
-        drive(0,0,0);
+        drive(ManualDrive.fieldCentric(0,0,0,follower.pose().heading()));
     }
 
-    public void drive(double forward, double strafe, double rotate){
-
-        DrivePowers powers = ManualDrive.fieldCentric(
-                forward,
-                strafe,
-                rotate,
-                follower.pose().heading()
-        );
-
+    public void drive(DrivePowers powers){
         follower.manual(powers);
     }
 
@@ -78,4 +69,5 @@ public class Drivetrain extends Subsystem {
 
 
 }
+
 

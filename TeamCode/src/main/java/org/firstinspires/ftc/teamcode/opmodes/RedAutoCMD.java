@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -10,14 +10,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.base.Robot;
 import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
-import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 
 // use turret??
 @Autonomous(
         name = "Red Auto",
         preselectTeleOp = "Red Tele Op"
 )
-public class RedAuto extends Robot {
+public class RedAutoCMD extends Robot {
 
     @Override
     public void initialize() {

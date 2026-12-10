@@ -1,4 +1,3 @@
-/*
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.util.Range;
@@ -8,11 +7,11 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.RobotConfig;
-import org.firstinspires.ftc.teamcode.base.Subsystem;
+import org.firstinspires.ftc.teamcode.base.SubsystemBase;
 
 import java.util.List;
 
-public class Shooter extends Subsystem {
+public class Shooter extends SubsystemBase {
 
     private MotorEx s1, s2;
     private MotorGroup shooters;
@@ -22,6 +21,9 @@ public class Shooter extends Subsystem {
     public void init() {
         s1 = new MotorEx(hardwareMap, RobotConfig.Hardware.SHOOTER_1);
         s2 = new MotorEx(hardwareMap, RobotConfig.Hardware.SHOOTER_2);
+
+        s1.setInverted(false);
+        s2.setInverted(false);
 
         shooters = new MotorGroup(s1, s2);
         shooters.setRunMode(Motor.RunMode.VelocityControl);
@@ -57,10 +59,14 @@ public class Shooter extends Subsystem {
     public double getRPM() {
         List<Double> velocities = shooters.getVelocities();
 
-        return (
-                velocities.get(0) / s1.getCPR()
-                        + velocities.get(1) / s2.getCPR()
-        ) * 30.0;
+        double rpm1 = velocities.get(0) / s1.getCPR() * 60.0;
+        double rpm2 = velocities.get(1) / s2.getCPR() * 60.0;
+
+        return (rpm1 + rpm2) / 2.0;
+    }
+    
+    public boolean isReady(double targetRPM){
+        return Math.abs(getRPM() - targetRPM) < 100;
     }
 
     public void setHoodAngle(double angle) {
@@ -80,4 +86,3 @@ public class Shooter extends Subsystem {
         shooters.stopMotor();
     }
 }
-*/
