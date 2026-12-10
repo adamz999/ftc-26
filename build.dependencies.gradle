@@ -3,7 +3,11 @@ repositories {
     google()
 
     maven {
-        url 'https://repo.dairy.foundation/releases/'
+        url = 'https://maven.brott.dev/'
+    }
+
+    maven {
+        url = 'https://repo.dairy.foundation/releases'
     }
 }
 
@@ -27,4 +31,7 @@ dependencies {
     implementation 'org.solverslib:core:0.3.6'
     implementation 'org.solverslib:pedroPathing:0.3.6'
     implementation 'org.solverslib:photon:0.3.6'
+
+    // FTC Dashboard
+    implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
 }

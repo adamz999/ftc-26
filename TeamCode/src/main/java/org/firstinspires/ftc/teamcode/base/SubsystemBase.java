@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 public abstract class SubsystemBase implements Subsystem {
-    protected final HardwareMap hardwareMap = Robot.HARDWARE_MAP;
+    protected HardwareMap hardwareMap = Robot.HARDWARE_MAP;
     protected boolean enabled = true;
 
     public abstract void init();
@@ -16,4 +16,9 @@ public abstract class SubsystemBase implements Subsystem {
     public void disable() {
         enabled = false;
     }
+
+    public void setHardwareMap(HardwareMap map){
+        hardwareMap = map;
+    }
+
 }
