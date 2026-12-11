@@ -23,6 +23,8 @@ public class RobotConfig {
         public static final double MAX_ANGLE = 60;
 
         public static final double TPR = 56;
+        public static final double SHOOTER_TPR = 28;
+
         public static final double MAX_RPM = 6000;
 
         public static final PIDFCoefficients shooterCoefficients = new PIDFCoefficients(0.0005, 0.0, 0.0, 0.00017);
@@ -48,6 +50,8 @@ public class RobotConfig {
         public static final String SHOOTER_1 = "shooter1";
         public static final String SHOOTER_2 = "shooter2";
         public static final String SHOOTER_HOOD = "shooterHood";
+
+        public static final String INTAKE = "intakeMotor";
 
     }
 
