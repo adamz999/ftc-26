@@ -5,15 +5,17 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.ShooterTuning;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+
+
+;
 
 @TeleOp(name = "Shooter Tune")
 public class shooterTune extends LinearOpMode {
 
     private Shooter shooter;
 
-    private double rpm = 0;
+    private double power = 0;
     private double hoodAngle = 0;
 
     @Override
@@ -34,11 +36,11 @@ public class shooterTune extends LinearOpMode {
             while (opModeIsActive()) {
 
                 if (gamepad1.dpadUpWasPressed()) {
-                    rpm += 50;
+                    power += .01;
                 }
 
                 if (gamepad1.dpadDownWasPressed()) {
-                    rpm -= 50;
+                    power -= .01;
                 }
 
                 if (gamepad1.dpadRightWasPressed()) {
@@ -49,29 +51,14 @@ public class shooterTune extends LinearOpMode {
                     hoodAngle -= 15;
                 }
 
-                // Apply Dashboard changes
-                shooter.updatePID();
-
-                // Apply shooter targets
-                shooter.setRPM(rpm);
+                shooter.setPower(power);
                 shooter.setHoodAngle(hoodAngle);
 
+                telemetry.addData("Enabled: ", FtcDashboard.getInstance().isEnabled());
+
                 // Telemetry
-                telemetry.addData("Target RPM", rpm);
-                telemetry.addData("Actual RPM", shooter.getRPM());
-
-                telemetry.addData("Hood Angle", shooter.getHoodAngle());
-
-                telemetry.addLine("--- PIDF ---");
-                telemetry.addData("P", ShooterTuning.P);
-                telemetry.addData("I", ShooterTuning.I);
-                telemetry.addData("D", ShooterTuning.D);
-                telemetry.addData("F", ShooterTuning.F);
-
-                telemetry.addData(
-                        "Shooter Ready",
-                        shooter.isReady(rpm)
-                );
+                telemetry.addData("Power", power);
+                telemetry.addData("Hood angle", hoodAngle);
 
                 telemetry.update();
 

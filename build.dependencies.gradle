@@ -33,5 +33,5 @@ dependencies {
     implementation 'org.solverslib:photon:0.3.6'
 
     // FTC Dashboard
-    implementation 'com.acmerobotics.dashboard:dashboard:0.4.16'
+    implementation 'com.acmerobotics.dashboard:dashboard:0.5.1'
 }
