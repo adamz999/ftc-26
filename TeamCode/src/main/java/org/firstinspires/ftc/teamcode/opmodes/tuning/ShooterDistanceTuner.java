@@ -15,9 +15,9 @@ public class ShooterDistanceTuner extends LinearOpMode {
 
     private Shooter shooter;
 
-    public static double RPM = 0;
-    public static double HOOD_ANGLE = 10;
-    public static double RPM_TOLERANCE = 50;
+    public static volatile double RPM = 0;
+    public static volatile double HOOD_ANGLE = .5;
+    public static volatile double RPM_TOLERANCE = 50;
 
     @Override
     public void runOpMode() throws InterruptedException {
