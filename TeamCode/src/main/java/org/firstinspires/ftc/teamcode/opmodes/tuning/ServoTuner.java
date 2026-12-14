@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.RobotConfig;
 @TeleOp(name = "Servo Tuner")
 public class ServoTuner extends LinearOpMode {
 
-    public static double POSITION = 0.5;
+    public static volatile double POSITION = 0.5;
 
     @Override
     public void runOpMode() {
