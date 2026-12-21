@@ -22,7 +22,7 @@ public class RobotConfig {
         public static final double MIN_ANGLE = 10;
         public static final double MAX_ANGLE = 60;
 
-        public static final double TPR = 56;
+        public static final double TPR = 28;
         public static final double MAX_RPM = 6000;
 
         public static final PIDFCoefficients shooterCoefficients = new PIDFCoefficients(0.0005, 0.0, 0.0, 0.00017);
@@ -30,9 +30,14 @@ public class RobotConfig {
 
         // 6 samples for each table
         public static final InterpLUT shootPowerTable = new InterpLUT()
+                .add(33, 3000)
+                .add(15, 2750)
                 .createLUT();
 
         public static final InterpLUT hoodAngleTable = new InterpLUT()
+                .add(15, .15)
+                .add(30, .3)
+                .add(40, .4)
                 .createLUT();
 
 
@@ -48,6 +53,8 @@ public class RobotConfig {
         public static final String SHOOTER_1 = "shooter1";
         public static final String SHOOTER_2 = "shooter2";
         public static final String SHOOTER_HOOD = "shooterHood";
+        public static final String INTAKE = "intake";
+        public static final String RAMP = "rampServo";
 
     }
 

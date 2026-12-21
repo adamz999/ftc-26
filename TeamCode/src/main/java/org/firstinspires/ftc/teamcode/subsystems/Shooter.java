@@ -1,55 +1,52 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.Range;
 
-import com.seattlesolvers.solverslib.hardware.motors.Motor;
-import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.hardware.motors.MotorGroup;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.base.SubsystemBase;
 
-import java.util.List;
-
 public class Shooter extends SubsystemBase {
 
-    private DcMotor s1, s2;
+    private DcMotorEx s1, s2;
     private ServoEx hood;
-
 
     @Override
     public void init() {
 
+        s1 = hardwareMap.get(DcMotorEx.class, RobotConfig.Hardware.SHOOTER_1);
+        s2 = hardwareMap.get(DcMotorEx.class, RobotConfig.Hardware.SHOOTER_2);
 
-        s1 = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.SHOOTER_1);
-        s2 = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.SHOOTER_1);
-
+        s1.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        s2.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         hood = new ServoEx(
                 hardwareMap,
                 RobotConfig.Hardware.SHOOTER_HOOD,
                 0.0,
-                360.0
+                1.0
         );
-
     }
 
+    public void setRPM(double rpm) {
 
-    public void setPower(double power) {
-        s1.setPower(power);
-        s2.setPower(power);
+        rpm = Range.clip(rpm, 0, RobotConfig.Shooter.MAX_RPM);
+
+        double ticksPerSecond =
+                (rpm * RobotConfig.Shooter.TPR) / 60.0;
+
+        s1.setVelocity(ticksPerSecond);
+        s2.setVelocity(ticksPerSecond);
     }
 
-    public void setHoodAngle(double angle) {
+    public double getRPM() {
+        return (s1.getVelocity() / RobotConfig.Shooter.TPR) * 60.0;
+    }
 
-        hood.set(Range.clip(
-                angle,
-                RobotConfig.Shooter.MIN_ANGLE,
-                RobotConfig.Shooter.MAX_ANGLE
-        ));
+    public void setHoodAngle(double position) {
+        hood.set(Range.clip(position, 0.0, 1.0));
     }
 
     public double getHoodAngle() {
@@ -58,7 +55,7 @@ public class Shooter extends SubsystemBase {
 
     @Override
     public void stop() {
-        s1.setPower(0);
-        s2.setPower(0);
+        s1.setVelocity(0);
+        s2.setVelocity(0);
     }
 }

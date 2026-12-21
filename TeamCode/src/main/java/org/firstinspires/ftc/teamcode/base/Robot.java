@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,11 +18,11 @@ public abstract class Robot extends LinearOpMode {
 
     protected Drivetrain drivetrain;
     protected Shooter shooter;
-    protected Turret turret;
+    protected Intake intake;
 
     protected boolean enableDrivetrain = true;
-    protected boolean enableShooter = true;
-    protected boolean enableTurret = true;
+    protected boolean enableShooter = false;
+    protected boolean enableTurret = false;
 
     public static HardwareMap HARDWARE_MAP;
 
@@ -109,12 +109,8 @@ public abstract class Robot extends LinearOpMode {
             shooter = null;
         }
 
-        if (enableTurret) {
-            turret = new Turret();
-            subsystems.add(turret);
-        } else {
-            turret = null;
-        }
+        intake = new Intake();
+        subsystems.add(intake);
     }
 
 }
