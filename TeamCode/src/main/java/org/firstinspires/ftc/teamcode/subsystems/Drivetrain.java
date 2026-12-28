@@ -10,13 +10,13 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.base.SubsystemBase;
-import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.red.RedFromZero;
 
 public class Drivetrain extends SubsystemBase {
 
     private Follower follower;
-    private Pose initialPose = AutoPaths.start;
+    private Pose initialPose = RedFromZero.start;
 
     public Drivetrain(Pose initialPose) {
         if (initialPose != null) {
@@ -52,7 +52,10 @@ public class Drivetrain extends SubsystemBase {
     }
 
     public Pose getPosition(){
-        return follower.pose();
+        if(follower != null){
+            return follower.pose();
+        }
+        return Pose.zero();
     }
 
     public void setPose(Pose pose){

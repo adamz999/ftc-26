@@ -21,7 +21,7 @@ public abstract class Robot extends LinearOpMode {
     protected Intake intake;
 
     protected boolean enableDrivetrain = true;
-    protected boolean enableShooter = false;
+    protected boolean enableShooter = true;
     protected boolean enableTurret = false;
 
     public static HardwareMap HARDWARE_MAP;

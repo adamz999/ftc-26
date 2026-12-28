@@ -34,11 +34,15 @@ public class Shooter extends SubsystemBase {
 
         rpm = Range.clip(rpm, 0, RobotConfig.Shooter.MAX_RPM);
 
-        double ticksPerSecond =
-                (rpm * RobotConfig.Shooter.TPR) / 60.0;
+        double ticksPerSecond = (rpm * RobotConfig.Shooter.TPR) / 60.0;
 
         s1.setVelocity(ticksPerSecond);
         s2.setVelocity(ticksPerSecond);
+    }
+
+    public void setPower(double power){
+        s1.setPower(power);
+        s2.setPower(power);
     }
 
     public double getRPM() {

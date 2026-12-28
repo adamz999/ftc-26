@@ -13,7 +13,7 @@ public class AutoPaths {
 
     private static final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public static final Pose start = poseFactory.of(58.6169, 9.3085, 90);
+    public static final Pose start = poseFactory.of(0, 0, 0);
     private static final Pose path1 = poseFactory.of(18.6156, 47.2153, 180);
     private static final Pose path1Control1 = poseFactory.of(36.6341, 51.4033, 0);
     private static final Pose point2Start = poseFactory.of(18.6156, 47.2153, 180);

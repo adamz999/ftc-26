@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.base.Robot;
 import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
+import org.firstinspires.ftc.teamcode.pedro.red.RedFromZero;
 
 // use turret??
 @Autonomous(
@@ -36,33 +37,10 @@ public class RedAutoCMD extends Robot {
 
     private Command autoRoutine() {
         return sequential(
-                // shoot 4 pollen first
-                // drop arm
-                // activate intake
-                drivetrain.followPath(AutoPaths.leaveHive1()),
-
-                // drive slower
-                drivetrain.followPath(AutoPaths.intakeFlower1()),
-                drivetrain.followPath(AutoPaths.reverseFlower1()),
-
-                // arm back up
-                drivetrain.followPath(AutoPaths.driveHive2()),
-
-                // shoot 4 pollen first
-                // drop arm
-                // activate intake
-                drivetrain.followPath(AutoPaths.leaveHive2()),
-
-                // drive slower
-                drivetrain.followPath(AutoPaths.intakeFlower2()),
-                drivetrain.followPath(AutoPaths.reverseFlower2()),
-
-                // arm back up
-                drivetrain.followPath(AutoPaths.driveHive2Shoot()),
-
-                // shoot 4 pollen first
-                // disable all
-                drivetrain.followPath(AutoPaths.park())
+                drivetrain.followPath(RedFromZero.path1()),
+                drivetrain.followPath(RedFromZero.path2()),
+                drivetrain.followPath(RedFromZero.path3()),
+                drivetrain.followPath(RedFromZero.path4())
         );
     }
     @Override

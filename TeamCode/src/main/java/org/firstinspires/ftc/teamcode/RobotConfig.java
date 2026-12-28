@@ -30,8 +30,9 @@ public class RobotConfig {
 
         // 6 samples for each table
         public static final InterpLUT shootPowerTable = new InterpLUT()
-                .add(33, 3000)
-                .add(15, 2750)
+                .add(43, .8)
+                .add(33, .7)
+                .add(15, .55)
                 .createLUT();
 
         public static final InterpLUT hoodAngleTable = new InterpLUT()
@@ -54,6 +55,7 @@ public class RobotConfig {
         public static final String SHOOTER_2 = "shooter2";
         public static final String SHOOTER_HOOD = "shooterHood";
         public static final String INTAKE = "intake";
+        public static final String INTAKE2 = "intake2";
         public static final String RAMP = "rampServo";
 
     }

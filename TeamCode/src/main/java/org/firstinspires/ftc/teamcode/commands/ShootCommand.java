@@ -15,25 +15,22 @@ public class ShootCommand extends CommandBase {
     private final Shooter shooter;
     private final Drivetrain drivetrain;
     private final Supplier<Pose> targetSupplier;
-    private final Telemetry telemetry;
 
-    public ShootCommand(Shooter shooter, Drivetrain drivetrain, Telemetry telemetry, Supplier<Pose> targetSupplier) {
+    public ShootCommand(Shooter shooter, Drivetrain drivetrain, Supplier<Pose> targetSupplier) {
         this.shooter = shooter;
         this.drivetrain = drivetrain;
         this.targetSupplier = targetSupplier;
-        this.telemetry = telemetry;
 
         addRequirements(shooter);
     }
 
     @Override
     public void initialize() {
-        updateShotParameters();
     }
 
     @Override
     public void execute(){
-        updateShotParameters();
+        shooter.setRPM(3500);
     }
 
     @Override
@@ -52,9 +49,6 @@ public class ShootCommand extends CommandBase {
         double distance = drivetrain.getPosition().distance(targetSupplier.get());
 //        shooter.setHoodAngle(RobotConfig.Shooter.hoodAngleTable.get(distance));
 //        shooter.setRPM(RobotConfig.Shooter.shootPowerTable.get(distance));
-
-        shooter.setHoodAngle(RobotConfig.Shooter.hoodAngleTable.get(25));
-        shooter.setRPM(RobotConfig.Shooter.shootPowerTable.get(25));
 
     }
 }

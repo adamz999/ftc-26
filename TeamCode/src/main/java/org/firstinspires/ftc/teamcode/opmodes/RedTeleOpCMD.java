@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -22,10 +23,12 @@ public class RedTeleOpCMD extends Robot {
     private Servo servo;
     private final RobotConfig.Alliance alliance = RobotConfig.Alliance.RED;
 
+
+
     @Override
     public void initialize() {
         initSubsystems(
-                RobotConfig.lastPose != null ? RobotConfig.lastPose : new Pose(0,0,0)
+                RobotConfig.lastPose != null ? RobotConfig.lastPose : new Pose(0,0,Math.toRadians(180))
         );
 
         configureGamepads();
@@ -43,6 +46,13 @@ public class RedTeleOpCMD extends Robot {
         drivetrain.periodic();
         target = Tracking.GetTarget(alliance, drivetrain.getPosition());
 
+
+        telemetry.addData("Target: ", target);
+        telemetry.addData("Position: ", drivetrain.getPosition());
+        telemetry.addData("RPM: ", shooter.getRPM());
+        telemetry.addData("Hood Position:", shooter.getHoodAngle());
+
+        telemetry.update();
     }
 
     public void configureDefaultCommands(){
@@ -52,29 +62,28 @@ public class RedTeleOpCMD extends Robot {
                         drivetrain,
                         () -> ManualDrive.fieldCentric(
                                 -driver.getLeftY(),
-                                driver.getLeftX(),
-                                driver.getRightX(),
-                                drivetrain.getPosition().heading()
+                                -driver.getLeftX(),
+                                -driver.getRightX(),
+                                -drivetrain.getPosition().heading(),
+                                Math.PI / 2
                         )
                 )
         );
     }
 
     public void configureBindings(){
-        driver.getGamepadButton(GamepadKeys.Button.A)
+        driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+                .toggleWhenPressed(new IntakeCommand(intake));
+
+        driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .toggleWhenPressed(new ShootCommand(
                         shooter,
                         drivetrain,
-                        telemetry,
                         () -> target
-                )
-        );
-
-        driver.getGamepadButton(GamepadKeys.Button.X)
-                .toggleWhenPressed(new IntakeCommand(intake));
+                ));
 
 //        driver.getGamepadButton(GamepadKeys.Button.B)
-//                .toggleWhenPressed(new RampCommand(hardwareMap));
+//               .toggleWhenPressed(new RampCommand(hardwareMap));
 
 
     }
