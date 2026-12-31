@@ -30,15 +30,17 @@ public class RobotConfig {
 
         // 6 samples for each table
         public static final InterpLUT shootPowerTable = new InterpLUT()
-                .add(43, .8)
-                .add(33, .7)
-                .add(15, .55)
+                .add(26.0387262410975, 3000)
+                .add(37.205646772948164, 3000)
+                .add(44.25170213766632,  3300)
+                .add(66.23001717885658, 3850)
                 .createLUT();
 
         public static final InterpLUT hoodAngleTable = new InterpLUT()
-                .add(15, .15)
-                .add(30, .3)
-                .add(40, .4)
+                .add(26.0387262410975, .2)
+                .add(37.205646772948164, 0.3)
+                .add(44.25170213766632, 0.45)
+                .add(66.23001717885658, 0.45)
                 .createLUT();
 
 

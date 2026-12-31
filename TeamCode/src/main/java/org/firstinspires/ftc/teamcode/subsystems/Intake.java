@@ -26,7 +26,14 @@ public class Intake extends SubsystemBase {
 
     public void run(){
         intakeMotor2.setPower(1);
-        intakeMotor.setPower(.3);
+    }
+
+    public void feedToShooter(){
+        intakeMotor.setPower(0.35);
+    }
+
+    public void stopFeeding(){
+        intakeMotor.setPower(0);
     }
 
 }

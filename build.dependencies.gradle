@@ -34,6 +34,4 @@ dependencies {
     // FTC Dashboard
     implementation 'com.acmerobotics.dashboard:dashboard:0.5.1'
 
-    implementation 'com.pedropathing:tuning:1.0.0'
-
 }

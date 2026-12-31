@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
@@ -23,8 +25,6 @@ public class RedTeleOpCMD extends Robot {
     private Servo servo;
     private final RobotConfig.Alliance alliance = RobotConfig.Alliance.RED;
 
-
-
     @Override
     public void initialize() {
         initSubsystems(
@@ -35,6 +35,9 @@ public class RedTeleOpCMD extends Robot {
         configureBindings();
         configureDefaultCommands();
         servo =  hardwareMap.get(Servo.class, "rampServo");
+
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
 
     }
 
@@ -51,6 +54,7 @@ public class RedTeleOpCMD extends Robot {
         telemetry.addData("Position: ", drivetrain.getPosition());
         telemetry.addData("RPM: ", shooter.getRPM());
         telemetry.addData("Hood Position:", shooter.getHoodAngle());
+        telemetry.addData("Distance:", drivetrain.getPosition().distance(target));
 
         telemetry.update();
     }
@@ -72,15 +76,18 @@ public class RedTeleOpCMD extends Robot {
     }
 
     public void configureBindings(){
-        driver.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+        operator.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
                 .toggleWhenPressed(new IntakeCommand(intake));
 
-        driver.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+        operator.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .toggleWhenPressed(new ShootCommand(
                         shooter,
                         drivetrain,
+                        intake,
                         () -> target
                 ));
+
+
 
 //        driver.getGamepadButton(GamepadKeys.Button.B)
 //               .toggleWhenPressed(new RampCommand(hardwareMap));
