@@ -12,11 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 import java.util.function.Supplier;
 
-@Config
 public class ShootCommand extends CommandBase {
-
-    public static volatile double RPM = 0;
-    public static volatile double HOOD_POS = 0.2;
 
     private final Shooter shooter;
     private final Drivetrain drivetrain;
@@ -43,6 +39,7 @@ public class ShootCommand extends CommandBase {
 
         if(shooter.isReady()){
             intake.feedToShooter();
+            intake.run();
         }
 
     }
@@ -56,7 +53,7 @@ public class ShootCommand extends CommandBase {
     @Override
     public void end(boolean interrupted) {
         shooter.setRPM(0);
-        intake.stopFeeding();
+        intake.stop();
     }
 
     private void updateShotParameters() {

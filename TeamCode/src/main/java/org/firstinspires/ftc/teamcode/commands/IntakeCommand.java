@@ -26,14 +26,15 @@ public class IntakeCommand extends CommandBase {
 
     @Override
     public void execute(){
-        intake.run();
+        if(!intake.isRunning()){
+            intake.run();
+        }
     }
 
     @Override
     public boolean isFinished() {
         return false;
     }
-
 
 
     @Override

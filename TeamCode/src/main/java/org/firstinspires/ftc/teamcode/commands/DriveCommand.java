@@ -23,9 +23,7 @@ public class DriveCommand extends CommandBase {
 
     @Override
     public void execute() {
-        drivetrain.drive(
-                drivePowersSupplier.get()
-        );
+        drivetrain.drive(drivePowersSupplier.get());
     }
 
     @Override

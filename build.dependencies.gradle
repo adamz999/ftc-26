@@ -31,7 +31,6 @@ dependencies {
     implementation 'org.solverslib:pedroPathing:0.3.6'
     implementation 'org.solverslib:photon:0.3.6'
 
-    // FTC Dashboard
-    implementation 'com.acmerobotics.dashboard:dashboard:0.5.1'
+    implementation 'com.pedropathing:tuning:1.0.3'
 
 }

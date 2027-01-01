@@ -31,7 +31,6 @@ public class RampCommand extends CommandBase {
     }
 
 
-
     @Override
     public void end(boolean interrupted) {
         rampServo.setPosition(.6);

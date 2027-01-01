@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.base.Robot;
-import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
+import org.firstinspires.ftc.teamcode.pedro.red.AutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.red.RedFromZero;
 
 // use turret??

@@ -17,18 +17,16 @@ public class RobotConfig {
         BLUE
     }
 
+    public static class Drivetrain {
+        public static final double HEADING_OFFSET = Math.PI / 2;
+    }
+
     public static class Shooter {
-        public static final double FLYWHEEL_RADIUS_INCHES = 1;
-        public static final double MIN_ANGLE = 10;
-        public static final double MAX_ANGLE = 60;
 
         public static final double TPR = 28;
         public static final double MAX_RPM = 6000;
 
-        public static final PIDFCoefficients shooterCoefficients = new PIDFCoefficients(0.0005, 0.0, 0.0, 0.00017);
-        public static final PIDCoefficients turretCoefficients = new PIDCoefficients(0.002, 0, 0.001);
-
-        // 6 samples for each table
+        // 4 samples for each table
         public static final InterpLUT shootPowerTable = new InterpLUT()
                 .add(26.0387262410975, 3000)
                 .add(37.205646772948164, 3000)
@@ -42,7 +40,6 @@ public class RobotConfig {
                 .add(44.25170213766632, 0.45)
                 .add(66.23001717885658, 0.45)
                 .createLUT();
-
 
     }
 
