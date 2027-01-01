@@ -18,7 +18,7 @@ public class RobotConfig {
     }
 
     public static class Drivetrain {
-        public static final double HEADING_OFFSET = Math.PI / 2;
+        public static final double HEADING_OFFSET = Math.PI;
     }
 
     public static class Shooter {

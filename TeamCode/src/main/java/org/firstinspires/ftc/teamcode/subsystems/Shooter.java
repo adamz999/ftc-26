@@ -49,7 +49,7 @@ public class Shooter extends SubsystemBase {
     }
 
     public boolean isReady(){
-        return Math.abs(getRPM() - targetRPM) < 50;
+        return Math.abs(getRPM() - targetRPM) < 175;
     }
 
     public double getRPM() {

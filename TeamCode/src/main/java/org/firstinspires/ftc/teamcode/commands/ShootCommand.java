@@ -1,10 +1,7 @@
 package org.firstinspires.ftc.teamcode.commands;
-
-import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -40,6 +37,9 @@ public class ShootCommand extends CommandBase {
         if(shooter.isReady()){
             intake.feedToShooter();
             intake.run();
+        }
+        else{
+            intake.stop();
         }
 
     }
