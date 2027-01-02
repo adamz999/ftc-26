@@ -1,21 +1,15 @@
-package org.firstinspires.ftc.teamcode.commands;
+package org.firstinspires.ftc.teamcode.commands.operator;
 
-import com.pedropathing.math.Pose;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
-import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-import java.util.function.Supplier;
-
-public class IntakeCommand extends CommandBase {
-
+public class OuttakeCommand extends CommandBase {
     private Intake intake;
 
-    public IntakeCommand(Intake intake) {
-
+    public OuttakeCommand(Intake intake) {
         this.intake = intake;
         addRequirements(intake);
     }
@@ -27,7 +21,8 @@ public class IntakeCommand extends CommandBase {
     @Override
     public void execute(){
         if(!intake.isRunning()){
-            intake.run();
+            intake.outTake();
+            intake.reverseFeed();
         }
     }
 

@@ -15,6 +15,8 @@ import org.firstinspires.ftc.teamcode.pedro.red.RedFromZero;
 
 public class Drivetrain extends SubsystemBase {
 
+    private boolean aimed;
+
     private Follower follower;
     private Pose initialPose = RedFromZero.start;
 
@@ -22,6 +24,7 @@ public class Drivetrain extends SubsystemBase {
         if (initialPose != null) {
             this.initialPose = initialPose;
         }
+        aimed = false;
     }
 
     @Override
@@ -68,6 +71,14 @@ public class Drivetrain extends SubsystemBase {
 
     public Command followPath(Path path) {
         return follow(follower, path);
+    }
+
+    public boolean isAimed(){
+        return aimed;
+    }
+
+    public void setAimed(boolean isAimed){
+        this.aimed = isAimed;
     }
 
 

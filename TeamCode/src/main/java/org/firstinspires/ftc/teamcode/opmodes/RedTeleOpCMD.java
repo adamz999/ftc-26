@@ -1,18 +1,23 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.RobotConfig;
 import org.firstinspires.ftc.teamcode.base.Robot;
-import org.firstinspires.ftc.teamcode.commands.DriveCommand;
-import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
-import org.firstinspires.ftc.teamcode.commands.ShootCommand;
+import org.firstinspires.ftc.teamcode.commands.driver.DriveCommand;
+import org.firstinspires.ftc.teamcode.commands.driver.IntakeCommand;
+import org.firstinspires.ftc.teamcode.commands.driver.RampCommand;
+import org.firstinspires.ftc.teamcode.commands.driver.ShootCommand;
+import org.firstinspires.ftc.teamcode.commands.operator.OuttakeCommand;
+import org.firstinspires.ftc.teamcode.commands.operator.ResetHeadingCommand;
+import org.firstinspires.ftc.teamcode.commands.operator.ResetPoseCommand;
 import org.firstinspires.ftc.teamcode.subsystems.Tracking;
 
 @TeleOp(name = "Red Tele Op")
@@ -23,6 +28,7 @@ public class RedTeleOpCMD extends Robot {
 
     @Override
     public void initialize() {
+
         initSubsystems(
                 RobotConfig.lastPose != null ? RobotConfig.lastPose : new Pose(0,0,Math.toRadians(180))
         );
@@ -53,8 +59,10 @@ public class RedTeleOpCMD extends Robot {
                                 -driver.getLeftX(),
                                 -driver.getRightX(),
                                 -drivetrain.getPosition().heading(),
-                                RobotConfig.Drivetrain.HEADING_OFFSET
-                        )
+                                RobotConfig.Drivetrain.RED_HEADING_OFFSET
+                        ),
+                        () -> target,
+                        () -> shooter.isShooting()
                 )
         );
     }
@@ -68,8 +76,23 @@ public class RedTeleOpCMD extends Robot {
                         shooter,
                         drivetrain,
                         intake,
-                        () -> target
+                        () -> target,
+                        () -> Tracking.getSide(alliance, drivetrain.getPosition())
                 ));
+
+        operator.getGamepadButton(GamepadKeys.Button.A)
+                .toggleWhenPressed(new OuttakeCommand(
+                        intake
+                ));
+
+        new Trigger(() -> operator.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.5)
+                .toggleWhenActive(new ResetHeadingCommand(drivetrain));
+
+        new Trigger(() -> operator.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
+                .toggleWhenActive(new ResetPoseCommand(drivetrain, alliance));
+
+//        driver.getGamepadButton(GamepadKeys.Button.A)
+//                .toggleWhenPressed(new RampCommand(hardwareMap));
     }
 
     public void configureGamepads(){

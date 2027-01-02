@@ -1,19 +1,23 @@
-package org.firstinspires.ftc.teamcode.commands;
+package org.firstinspires.ftc.teamcode.commands.driver;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.RobotConfig;
-import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
+@Config
 public class RampCommand extends CommandBase {
+    public static volatile double Position = 0.5;
 
-    private Servo rampServo;
+    private Servo rampServo, rampServo2;
 
     public RampCommand(HardwareMap hw) {
 
         rampServo = hw.get(Servo.class, RobotConfig.Hardware.RAMP);
+        rampServo2 = hw.get(Servo.class, RobotConfig.Hardware.RAMP2);
+
     }
 
     @Override
@@ -22,7 +26,8 @@ public class RampCommand extends CommandBase {
 
     @Override
     public void execute(){
-        rampServo.setPosition(0.45);
+        rampServo.setPosition(Position);
+        rampServo2.setPosition(Position);
     }
 
     @Override
@@ -33,7 +38,6 @@ public class RampCommand extends CommandBase {
 
     @Override
     public void end(boolean interrupted) {
-        rampServo.setPosition(.6);
     }
 
 }

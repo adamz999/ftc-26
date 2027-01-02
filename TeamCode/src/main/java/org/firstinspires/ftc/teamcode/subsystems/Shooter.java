@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.Range;
 
@@ -12,6 +13,7 @@ public class Shooter extends SubsystemBase {
 
     private DcMotorEx s1, s2;
     private ServoEx hood;
+    private boolean shooting;
 
     @Override
     public void init() {
@@ -28,6 +30,8 @@ public class Shooter extends SubsystemBase {
                 0.0,
                 1.0
         );
+
+        shooting = false;
     }
 
     double targetRPM = 0;
@@ -41,6 +45,7 @@ public class Shooter extends SubsystemBase {
 
         s1.setVelocity(ticksPerSecond);
         s2.setVelocity(ticksPerSecond);
+        shooting = true;
     }
 
     public void setPower(double power){
@@ -51,6 +56,11 @@ public class Shooter extends SubsystemBase {
     public boolean isReady(){
         return Math.abs(getRPM() - targetRPM) < 175;
     }
+
+    public boolean isShooting(){
+        return shooting;
+    }
+
 
     public double getRPM() {
         return (s1.getVelocity() / RobotConfig.Shooter.TPR) * 60.0;
@@ -68,5 +78,6 @@ public class Shooter extends SubsystemBase {
     public void stop() {
         s1.setVelocity(0);
         s2.setVelocity(0);
+        shooting = false;
     }
 }

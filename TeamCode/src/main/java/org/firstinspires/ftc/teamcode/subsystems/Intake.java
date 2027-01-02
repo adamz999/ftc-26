@@ -40,6 +40,10 @@ public class Intake extends SubsystemBase {
         intakeMotor.setPower(0);
     }
 
+    public void reverseFeed(){
+        intakeMotor.setPower(-.75);
+    }
+
     public void outTake(){
         intakeMotor2.setPower(-1);
         running = true;
